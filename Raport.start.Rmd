@@ -1,0 +1,38 @@
+---
+title: "Raport.start"
+output: html_document
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(naniar)
+dane_sell <- read.csv("apartments_pl_2024_06.csv")
+dane_rent <- read.csv("apartments_rent_pl_2024_06.csv")
+```
+
+
+#1. Wprowadzenie
+tutaj opiszcie wprowadzenie do projektu
+
+```{r}
+wynik <- source("functions.R")
+```
+
+#2. Porządkowanie i czyszczenie danych
+
+## 2.1 Braki danych
+
+```{r}
+vis_miss(dane_sell)
+vis_miss(dane_rent)
+```
+```{r}
+gg_miss_fct(dane_sell, fct = city)
+```
+
+```{r}
+gg_miss_upset(dane_sell, nsets = 28)
+gg_miss_upset(dane_rent, nsets = 28)
+
+```
+
