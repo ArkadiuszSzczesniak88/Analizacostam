@@ -6,6 +6,10 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 library(naniar)
+library(validate) 
+library(validatetools) 
+library(dcmodify) 
+library(errorlocate)
 dane_sell <- read.csv("apartments_pl_2024_06.csv")
 dane_rent <- read.csv("apartments_rent_pl_2024_06.csv")
 ```
@@ -35,4 +39,71 @@ gg_miss_upset(dane_sell, nsets = 28)
 gg_miss_upset(dane_rent, nsets = 28)
 
 ```
+```{r}
+attach(dane_sell)
+reguly <- validator(
+  price >0,
+  squareMeters >= 20,
+  rooms > 0,
+  floor > 0,
+  floorCount > 0,
+  floor <= floorCount,
+  buildYear <= 2024,
+  latitude <= 54.84,
+  latitude >= 49.0,
+  longitude <= 24.15, 
+  longitude >= 14.11,
+  centreDistance > 0,
+  schoolDistance > 0,
+  clinicDistance > 0,
+  postOfficeDistance > 0,
+  kindergartenDistance > 0,
+  restaurantDistance > 0,
+  collegeDistance > 0,
+  pharmacyDistance > 0,
+  city %in% c("krakow", "gdynia", "szczecin", "bialystok", "bydgoszcz", "czestochowa", "gdansk", "katowice", "lodz", "lublin", "poznan", "radom", "rzeszow", "warszawa", "wroclaw")
+)
+detach(dane_sell)
+attach(dane_rent)
+reguly_rent <- validator(
+  price >0,
+  squareMeters >= 20,
+  rooms > 0,
+  floor > 0,
+  floorCount > 0,
+  floor <= floorCount,
+  buildYear <= 2024,
+  latitude <= 54.84,
+  latitude >= 49.0,
+  longitude <= 24.15, 
+  longitude >= 14.11,
+  centreDistance > 0,
+  schoolDistance > 0,
+  clinicDistance > 0,
+  postOfficeDistance > 0,
+  kindergartenDistance > 0,
+  restaurantDistance > 0,
+  collegeDistance > 0,
+  pharmacyDistance > 0,
+  city %in% c("krakow", "gdynia", "szczecin", "bialystok", "bydgoszcz", "czestochowa", "gdansk", "katowice", "lodz", "lublin", "poznan", "radom", "rzeszow", "warszawa", "wroclaw")
+)
+detach(dane_rent)
+```
 
+```{r}
+cf <- confront(dane_sell, reguly, key="id")
+cf_rent <- confront(dane_rent, reguly_rent, key="id")
+barplot(cf)
+barplot(cf_rent)
+```
+```{r}
+fixable_data <- replace_errors(dane_sell, reguly)
+sum(is.na(dane_sell))
+sum(is.na(fixable_data))
+```
+```{r}
+fixable_data_2<- replace_errors(dane_rent, reguly_rent)
+sum(is.na(dane_rent))
+sum(is.na(fixable_data_2))
+```
+#Na podstawie wykresów diagnostycznych przejść ponownie przez wykresy braków danych i zdiagnozować czy są zależne
