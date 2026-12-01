@@ -107,3 +107,4 @@ sum(is.na(dane_rent))
 sum(is.na(fixable_data_2))
 ```
 #Na podstawie wykresów diagnostycznych przejść ponownie przez wykresy braków danych i zdiagnozować czy są zależne
+#Przedyskutować technikę wyboru danych i dlaczego tą
