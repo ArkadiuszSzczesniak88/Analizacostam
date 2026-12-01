@@ -108,3 +108,13 @@ sum(is.na(fixable_data_2))
 ```
 #Na podstawie wykresów diagnostycznych przejść ponownie przez wykresy braków danych i zdiagnozować czy są zależne
 #Przedyskutować technikę wyboru danych i dlaczego tą
+
+
+
+```{r 21, eval=FALSE}
+Czyszczenie1 <- source("./Czyszczenie1.R")
+print(Czyszczenie1)
+```
+
+
+
