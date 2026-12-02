@@ -116,5 +116,8 @@ Czyszczenie1 <- source("./Czyszczenie1.R")
 print(Czyszczenie1)
 ```
 
-
+```{r 22, eval=FALSE}
+Czyszczenie2 <- source("./Czyszczenie2.R")
+print(Czyszczenie2)
+```
 
