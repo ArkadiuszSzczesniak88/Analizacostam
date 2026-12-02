@@ -1,0 +1,5 @@
+---
+title: "Czyszczenie1"
+output: html_document
+---
+
