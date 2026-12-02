@@ -1,8 +1,3 @@
-install.packages("ggmice")
-install.packages("mice")
-install.packages("glmnet")
-install.packages("mitml")
-
 library(ggmice)
 library(ggplot2)
 library(mice)
@@ -22,7 +17,7 @@ plot_pattern(dane1)
 # średnia, wariancja (niezbyt rekomendowane), hotdeck(najbardziej podobny wiersz kiedy nie ma zależności/wzorca), mice (jak jest zależność)
 ggmice(dane1, aes(x = dane_sell$buildYear, y = dane_sell$centreDistance)) +
   geom_point(size = 2) +
-  labs(title = "coś - wartości obeserwowane i brakujące")
+  labs(title = "Odległość od cenrtum, a rok budowy - wartości obeserwowane i brakujące")
 
 set.seed(2024)
 imp <- mice(dane1, m = 5, maxit = 10, printFlag = FALSE)
