@@ -81,3 +81,92 @@ ggplot(cena_metr_sell,
     y = "Cena za m²"
   ) +
   theme_minimal()
+
+# 1. Korelacja dla sprzedaży
+dane_sell_korelacja <- dane_sell |>
+  mutate(
+    price = as.numeric(price),
+    buildYear = as.numeric(buildYear)
+  ) |>
+  filter(!is.na(price), !is.na(buildYear))
+
+korelacja_sell <- cor(dane_sell_korelacja$buildYear,
+                      dane_sell_korelacja$price,
+                      use = "complete.obs")
+
+print(paste("Korelacja cena - rok budowy:", round(korelacja_sell, 3)))
+
+ggplot(dane_sell_korelacja,
+       aes(x = buildYear, y = price)) +
+  geom_point(alpha = 0.25, color = "steelblue") +
+  geom_smooth(method = "lm", se = TRUE, color = "red") +
+  scale_y_continuous(labels = comma) +
+  labs(
+    title = "Zależność ceny mieszkania od roku budowy",
+    subtitle = paste("dane_sell | korelacja:", round(korelacja_sell, 3)),
+    x = "Rok budowy",
+    y = "Cena"
+  ) +
+  theme_minimal()
+
+library(leaflet)
+library(htmltools)
+
+# Połącz oferty i oznacz ich rodzaj
+mapa_ofert <- bind_rows(
+  dane_sell |> mutate(rodzaj_oferty = "Sprzedaż"),
+  dane_rent |> mutate(rodzaj_oferty = "Wynajem")
+) |>
+  mutate(
+    latitude = as.numeric(latitude),
+    longitude = as.numeric(longitude),
+    price = as.numeric(price),
+    squareMeters = as.numeric(squareMeters),
+    rooms = as.numeric(rooms)
+  ) |>
+  filter(
+    is.finite(latitude), is.finite(longitude),
+    between(latitude, -90, 90),
+    between(longitude, -180, 180)
+  ) |>
+  mutate(
+    popup = paste0(
+      "<b>", htmlEscape(rodzaj_oferty), "</b>",
+      "<br>Miasto: ", htmlEscape(city),
+      "<br>Cena: ", ifelse(is.na(price), "brak danych",
+                           paste(format(round(price), big.mark = " "), "zł")),
+      "<br>Powierzchnia: ", ifelse(is.na(squareMeters), "brak danych",
+                                   paste(squareMeters, "m²")),
+      "<br>Liczba pokoi: ", ifelse(is.na(rooms), "brak danych", rooms)
+    )
+  )
+
+leaflet(mapa_ofert) |>
+  addProviderTiles("OpenStreetMap") |>
+  addCircleMarkers(
+    data = filter(mapa_ofert, rodzaj_oferty == "Sprzedaż"),
+    lng = ~longitude, lat = ~latitude,
+    group = "Sprzedaż",
+    color = "steelblue", radius = 5,
+    stroke = FALSE, fillOpacity = 0.7,
+    popup = ~popup,
+    clusterOptions = markerClusterOptions()
+  ) |>
+  addCircleMarkers(
+    data = filter(mapa_ofert, rodzaj_oferty == "Wynajem"),
+    lng = ~longitude, lat = ~latitude,
+    group = "Wynajem",
+    color = "darkorange", radius = 5,
+    stroke = FALSE, fillOpacity = 0.7,
+    popup = ~popup,
+    clusterOptions = markerClusterOptions()
+  ) |>
+  addLayersControl(
+    overlayGroups = c("Sprzedaż", "Wynajem"),
+    options = layersControlOptions(collapsed = FALSE)
+  ) |>
+  fitBounds(
+    lng1 = min(mapa_ofert$longitude),
+    lat1 = min(mapa_ofert$latitude),
+    lng2 = max(mapa_ofert$longitude),
+    lat2 = max(mapa_ofert$latitude))
