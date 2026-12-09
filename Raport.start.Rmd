@@ -120,4 +120,12 @@ print(Czyszczenie1)
 Czyszczenie2 <- source("./Czyszczenie2.R")
 print(Czyszczenie2)
 ```
+```{r 23, eval=FALSE}
+Wizualizacje1 <- source("./Wizualizacje1.R")
+print(Wizualizacje1)
+```
 
+```{r 24, eval=FALSE}
+Wizualizacje2 <- source("./Wizualizacje2.R")
+print(Wizualizacje2)
+```
