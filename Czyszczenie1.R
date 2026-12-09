@@ -23,3 +23,4 @@ plot_trace(imp, trend = TRUE)
 ggmice(imp, aes(x = dane_sell.centreDistance, y = dane_sell.buildYear)) + geom_point()
 ggmice(imp, aes(x = dane_sell.buildYear)) + geom_density()
 
+dane_sell$buildYear <- dane1$dane_sell.buildYear

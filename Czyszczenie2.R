@@ -19,3 +19,5 @@ imp2 <- mice(dane2, m = 5, maxit = 10, printFlag = FALSE)
 plot_trace(imp2, trend = TRUE)
 ggmice(imp2, aes(x = dane_rent.centreDistance, y = dane_rent.buildYear)) + geom_point()
 ggmice(imp2, aes(x = dane_rent.buildYear)) + geom_density()
+
+dane_rent$buildYear <- dane2$dane_sell.buildYear
