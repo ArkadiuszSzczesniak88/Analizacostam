@@ -20,4 +20,5 @@ plot_trace(imp2, trend = TRUE)
 ggmice(imp2, aes(x = dane_rent.centreDistance, y = dane_rent.buildYear)) + geom_point()
 ggmice(imp2, aes(x = dane_rent.buildYear)) + geom_density()
 
-dane_rent$buildYear <- dane2$dane_sell.buildYear
+dane2_uzupelnione <- complete(imp2, 1)
+dane_rent$buildYear <- dane2_uzupelnione$dane_rent.buildYear
